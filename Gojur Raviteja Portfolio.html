@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Gojur Raviteja Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a lab-report portfolio. Each project is a short evaluation card: what it does, what it was tested on, how it scored against a baseline. */
+:root{--bg:#eef1f4;--surface:#f9fafb;--fg:#0f1a24;--muted:#53606d;--line:#d3dae1;--accent:#1d4fd7;--accent-fg:#ffffff;--track:#dde3e9;--base:#9aa7b4;
+--display:"Space Grotesk",system-ui,sans-serif;--text:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1218;--surface:#141b23;--fg:#e8edf2;--muted:#9aa7b4;--line:#27323d;--accent:#7aa2ff;--accent-fg:#0d1218;--track:#243040;--base:#5f6e7c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1218;--surface:#141b23;--fg:#e8edf2;--muted:#9aa7b4;--line:#27323d;--accent:#7aa2ff;--accent-fg:#0d1218;--track:#243040;--base:#5f6e7c;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--text);padding-block:0 4rem}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)} a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.25rem;flex-wrap:wrap}
+.brand{font:600 1rem var(--mono);letter-spacing:.02em}
+nav{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;font-size:.95rem}
+nav a{color:var(--muted);text-decoration:none} nav a:hover{color:var(--fg)}
+.theme{font:500 .8rem var(--mono);background:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
+.hero{padding-block:4rem 3rem;border-bottom:1px solid var(--line)}
+.eyebrow{font:500 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
+h1{font:700 clamp(2.6rem,8vw,5.2rem)/1 var(--display);letter-spacing:-.03em;margin:0 0 1.5rem}
+.lead{font-size:clamp(1.1rem,2.4vw,1.4rem);max-width:34em;margin:0 0 2rem;text-wrap:pretty}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.6rem 1.1rem;border-radius:8px;border:1px solid var(--line);text-decoration:none;font-weight:500;color:var(--fg);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+section{padding-block:3.5rem 0}
+h2{font:600 clamp(1.5rem,3.5vw,2rem)/1.2 var(--display);letter-spacing:-.01em;margin:0 0 .5rem;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 2rem;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.4rem;display:flex;flex-direction:column;gap:1rem;min-width:0}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+h3{font:600 1.25rem var(--display);margin:0}
+.tag{font:500 .75rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.desc{margin:0;color:var(--fg)}
+.spec{margin:0;display:grid;gap:.35rem;font-size:.9rem} .spec div{display:grid;grid-template-columns:7.5rem 1fr;gap:.75rem}
+.spec dt{font:500 .78rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:.15rem} .spec dd{margin:0;min-width:0}
+.note{margin:0;font-size:.85rem;color:var(--muted)}
+.bars{display:grid;gap:.5rem}
+.bar{display:grid;grid-template-columns:9.5rem 1fr 3.6rem;gap:.6rem;align-items:center;font-size:.85rem}
+.bl{color:var(--muted);min-width:0} .bv{font:500 .85rem var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.track{height:10px;background:var(--track);border-radius:3px;overflow:hidden;display:block}
+.track i{display:block;height:100%;background:var(--accent);border-radius:3px} .bar.base .track i{background:var(--base)}
+.links{display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:auto;padding-top:.25rem;font-size:.92rem;font-weight:500}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:1.25rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.4rem;min-width:0}
+.panel h3{margin-bottom:.9rem}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:.6rem;font-size:.95rem}
+.facts li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.6rem} .facts li:last-child{border:0;padding:0}
+.facts b{font:500 .9rem var(--mono);text-align:right}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.25rem;margin:0}
+.skills dt{font:500 .78rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem} .skills dd{margin:0 0 .25rem}
+.contact{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.mail{font:500 1rem var(--mono);user-select:all}
+.copy{font:500 .85rem var(--text);padding:.45rem .9rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+@media (max-width:520px){.bar{grid-template-columns:7rem 1fr 3.2rem} .spec div{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+<header class="top"><span class="brand">gojur.raviteja</span>
+<nav><a href="#projects">Projects</a><a href="#practice">Kaggle and LeetCode</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button class="theme" id="theme" type="button">Theme</button></nav></header>
+
+<div class="hero">
+<p class="eyebrow">B.Tech student · Hyderabad · Machine learning and AI</p>
+<h1>Gojur Raviteja</h1>
+<p class="lead">I build machine learning apps, put them online, and test each one against a baseline. Below are seven projects, with what each one scored and where it falls short.</p>
+<div class="cta"><a class="btn primary" href="#projects">See the projects</a><a class="btn" href="https://github.com/gojurravitejaravi-oss" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://leetcode.com/u/ljBOAYpJDO/" target="_blank" rel="noopener">LeetCode</a></div>
+</div>
+
+<section id="projects"><h2>Projects</h2><p class="sub">Every project has a live app and open code. Grey bars are baselines or earlier versions; blue bars are results.</p>
+<div class="grid"><article class="card"><div class="ch"><h3>Plant Disease Detector</h3><span class="tag">Computer vision</span></div><p class="desc">Classifies a leaf photo into 38 plant and disease classes, and says &quot;unsure&quot; instead of guessing when confidence is low.</p><dl class="spec"><div><dt>Data</dt><dd>PlantVillage plus PlantDoc field photos</dd></div><div><dt>Model</dt><dd>MobileNetV2, fine-tuned</dd></div></dl><p class="note">Accuracy on real field photos (PlantDoc test set)</p><div class="bars"><div class="bar base"><span class="bl">Before</span><span class="track"><i style="width:16.1%"></i></span><span class="bv">16.1%</span></div><div class="bar win"><span class="bl">After</span><span class="track"><i style="width:46.2%"></i></span><span class="bv">46.2%</span></div><div class="bar base"><span class="bl">Top-3 before</span><span class="track"><i style="width:38.1%"></i></span><span class="bv">38.1%</span></div><div class="bar win"><span class="bl">Top-3 after</span><span class="track"><i style="width:73.3%"></i></span><span class="bv">73.3%</span></div></div><div class="links"><a href="https://plant-disease-swart-ten.vercel.app/" target="_blank" rel="noopener">Live app (Vercel)</a><a href="https://plant-disease-xbg5aptesufaeox4mnwxxh.streamlit.app/" target="_blank" rel="noopener">Live app (Streamlit)</a><a href="https://github.com/gojurravitejaravi-oss/Plant-Disease" target="_blank" rel="noopener">Code</a></div></article><article class="card"><div class="ch"><h3>Customer Churn Prediction</h3><span class="tag">Classification</span></div><p class="desc">Scores how likely a telecom customer is to leave. Replaced an if/else rule with a trained model.</p><dl class="spec"><div><dt>Data</dt><dd>IBM Telco Customer Churn</dd></div><div><dt>Model</dt><dd>Logistic regression, balanced classes</dd></div></dl><p class="note">Test metrics. Accuracy (73.7%) is close to the 73.5% majority baseline, so recall is the metric that matters here.</p><div class="bars"><div class="bar win"><span class="bl">Recall</span><span class="track"><i style="width:80%"></i></span><span class="bv">0.80</span></div><div class="bar win"><span class="bl">ROC-AUC</span><span class="track"><i style="width:83%"></i></span><span class="bv">0.83</span></div><div class="bar win"><span class="bl">F1</span><span class="track"><i style="width:62%"></i></span><span class="bv">0.62</span></div><div class="bar win"><span class="bl">Precision</span><span class="track"><i style="width:50%"></i></span><span class="bv">0.50</span></div></div><div class="links"><a href="https://customer-churn-prediction-22yw-seven.vercel.app/" target="_blank" rel="noopener">Live app (Vercel)</a><a href="https://customer-churn-prediction-5ffgf4f7plvvnprbdkdnkz.streamlit.app/" target="_blank" rel="noopener">Live app (Streamlit)</a><a href="https://github.com/gojurravitejaravi-oss/Customer-Churn-Prediction" target="_blank" rel="noopener">Code</a></div></article><article class="card"><div class="ch"><h3>Movie Recommender</h3><span class="tag">Recommender systems</span></div><p class="desc">Pick a film you liked and get similar ones, in two modes: &quot;Similar style&quot; and &quot;Fans also liked&quot;.</p><dl class="spec"><div><dt>Data</dt><dd>MovieLens 100K</dd></div><div><dt>Method</dt><dd>Item-item similarity</dd></div></dl><p class="note">Hit rate at 10 on held-out ratings</p><div class="bars"><div class="bar base"><span class="bl">Original version</span><span class="track"><i style="width:27.1%"></i></span><span class="bv">27.1%</span></div><div class="bar base"><span class="bl">Popularity baseline</span><span class="track"><i style="width:41.7%"></i></span><span class="bv">41.7%</span></div><div class="bar win"><span class="bl">Fans also liked</span><span class="track"><i style="width:46.5%"></i></span><span class="bv">46.5%</span></div></div><div class="links"><a href="https://movie-recommender-lake-omega.vercel.app/" target="_blank" rel="noopener">Live app (Vercel)</a><a href="https://movierecommender-g3cn6x3n25enp3ker6byc5.streamlit.app/" target="_blank" rel="noopener">Live app (Streamlit)</a><a href="https://github.com/gojurravitejaravi-oss/Movie_Recommender" target="_blank" rel="noopener">Code</a></div></article><article class="card"><div class="ch"><h3>Hybrid YOLO + Cat/Dog Classifier</h3><span class="tag">Object detection</span></div><p class="desc">YOLOv8n finds pets in a photo, then a custom classifier checks each crop. Both models run on CPU through ONNX Runtime.</p><dl class="spec"><div><dt>Test set</dt><dd>1,399 labelled photos</dd></div><div><dt>Models</dt><dd>YOLOv8n + MobileNetV2, ONNX</dd></div></dl><p class="note">Accuracy on the test photos</p><div class="bars"><div class="bar win"><span class="bl">Custom classifier</span><span class="track"><i style="width:95.3%"></i></span><span class="bv">95.3%</span></div><div class="bar win"><span class="bl">End to end</span><span class="track"><i style="width:81.6%"></i></span><span class="bv">81.6%</span></div><div class="bar win"><span class="bl">YOLO found the pet</span><span class="track"><i style="width:89.3%"></i></span><span class="bv">89.3%</span></div></div><div class="links"><a href="https://hybrid-yolo-custom-model.vercel.app/" target="_blank" rel="noopener">Live app (Vercel)</a><a href="https://hybrid-yolo-custom-model-akyivkkglrvysxsnub2gjd.streamlit.app/" target="_blank" rel="noopener">Live app (Streamlit)</a><a href="https://github.com/gojurravitejaravi-oss/Hybrid-YOLO-Custom-Model" target="_blank" rel="noopener">Code</a></div></article><article class="card"><div class="ch"><h3>Stock Price Forecast</h3><span class="tag">Time series</span></div><p class="desc">Forecasts the next 7 closing prices with a Bi-LSTM. Kept in the portfolio because the evaluation is honest: it does worse than doing nothing.</p><dl class="spec"><div><dt>Backtest</dt><dd>10 US stocks, 2013 to 2018</dd></div><div><dt>Model</dt><dd>Bidirectional LSTM</dd></div></dl><p class="note">Average 7-day forecast error. Lower is better.</p><div class="bars"><div class="bar base"><span class="bl">Price stays the same</span><span class="track"><i style="width:22%"></i></span><span class="bv">2.2%</span></div><div class="bar win"><span class="bl">This model</span><span class="track"><i style="width:56%"></i></span><span class="bv">5.6%</span></div></div><div class="links"><a href="https://stock-prediction-lilac.vercel.app/" target="_blank" rel="noopener">Live app (Vercel)</a><a href="https://stock-prediction-dvs5wejpqephcuyyjjlfcu.streamlit.app/" target="_blank" rel="noopener">Live app (Streamlit)</a><a href="https://github.com/gojurravitejaravi-oss/stock-prediction" target="_blank" rel="noopener">Code</a></div></article><article class="card"><div class="ch"><h3>RAGBOT</h3><span class="tag">Generative AI</span></div><p class="desc">Upload a PDF, ask a question, and see two answers side by side: one grounded in the document and one from Gemini alone.</p><dl class="spec"><div><dt>Pipeline</dt><dd>PyMuPDF, chunks, Sentence-Transformers, FAISS, Gemini</dd></div><div><dt>Reliability</dt><dd>Retry and model fallback on API overload</dd></div></dl><div class="links"><a href="https://ragbot-kappa.vercel.app/" target="_blank" rel="noopener">Live app (Vercel)</a><a href="https://ragbot-a6gpcxapitkcacrje4xswl.streamlit.app/" target="_blank" rel="noopener">Live app (Streamlit)</a><a href="https://github.com/gojurravitejaravi-oss/RAGBOT" target="_blank" rel="noopener">Code</a></div></article><article class="card"><div class="ch"><h3>Movie Sentiment Analyzer</h3><span class="tag">NLP</span></div><p class="desc">Labels a movie review as positive or negative with DistilBERT. Loads any Hugging Face model through one setting.</p><dl class="spec"><div><dt>Training script</dt><dd>DistilBERT on the IMDB dataset</dd></div><div><dt>Status</dt><dd>App live; own model not yet trained</dd></div></dl><div class="links"><a href="https://fine-tune-tan.vercel.app/" target="_blank" rel="noopener">Live app (Vercel)</a><a href="https://finetune-ezf5y6v93nayxjyxlpsxds.streamlit.app/" target="_blank" rel="noopener">Live app (Streamlit)</a><a href="https://github.com/gojurravitejaravi-oss/Fine_Tune" target="_blank" rel="noopener">Code</a></div></article></div></section>
+
+<section id="practice"><h2>Kaggle and LeetCode</h2><p class="sub">Competition scores come from the public leaderboard; LeetCode numbers come from my profile.</p>
+<div class="two">
+<div class="panel"><h3>Kaggle</h3><ul class="facts">
+<li><span>House Prices, XGBoost</span><b>0.13862 RMSE</b></li>
+<li><span>Titanic, Random Forest</span><b>0.77033 score</b></li>
+<li><span>Certificates</span><b>ML Intro and Intermediate</b></li></ul>
+<p class="links"><a href="https://github.com/gojurravitejaravi-oss/house-price-prediction" target="_blank" rel="noopener">House Prices code</a><a href="https://github.com/gojurravitejaravi-oss/Titanic-Survival-Prediction" target="_blank" rel="noopener">Titanic code</a></p></div>
+<div class="panel"><h3>LeetCode</h3><ul class="facts">
+<li><span>Problems solved</span><b>149 (51 easy, 71 medium, 27 hard)</b></li>
+<li><span>Longest streak</span><b>62 days</b></li>
+<li><span>Active days</span><b>117</b></li>
+<li><span>Badges</span><b>50 Days and 100 Days, 2026</b></li></ul>
+<p class="links"><a href="https://leetcode.com/u/ljBOAYpJDO/" target="_blank" rel="noopener">View profile</a></p></div>
+</div></section>
+
+<section id="skills"><h2>Skills</h2><dl class="skills">
+<div><dt>Languages</dt><dd>Python, SQL</dd></div>
+<div><dt>Python libraries</dt><dd>pandas, NumPy, Matplotlib, scikit-learn, TensorFlow</dd></div>
+<div><dt>Machine learning</dt><dd>Keras, Hugging Face Transformers, XGBoost, transfer learning, fine-tuning</dd></div>
+<div><dt>Vision and retrieval</dt><dd>YOLOv8, ONNX Runtime, FAISS, Sentence-Transformers, Gemini API</dd></div>
+<div><dt>Shipping</dt><dd>Streamlit, Vercel containers, Docker, Git and GitHub</dd></div>
+</dl></section>
+
+<section id="education"><h2>Education</h2><div class="panel"><ul class="facts">
+<li><span>B.Tech, 2025 to 2029, Mallareddy Vishwavidyapeeth Technical Campus. Now in 2nd year; semester 2-1 results awaited.</span><b>CGPA 9.45</b></li>
+<li><span>Intermediate (MPC), Pranava Junior College</span><b>95.1%</b></li>
+<li><span>SSC, St. Paul's High School, 2022 to 2023</span><b>CGPA 9.0</b></li></ul></div></section>
+
+<section id="contact"><h2>Contact</h2><p class="sub">Looking for a machine learning internship. Email is the quickest way to reach me.</p>
+<div class="contact"><span class="mail" id="mail">gojurravitejaravi@gmail.com</span><button class="copy" id="copy" type="button">Copy email</button>
+<a class="btn" href="https://github.com/gojurravitejaravi-oss" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://leetcode.com/u/ljBOAYpJDO/" target="_blank" rel="noopener">LeetCode</a></div></section>
+<footer>Gojur Raviteja · Hyderabad, Telangana</footer>
+</div>
+<script>
+(function(){
+var r=document.documentElement,b=document.getElementById('theme');
+try{var s=localStorage.getItem('theme');if(s)r.setAttribute('data-theme',s)}catch(e){}
+b.addEventListener('click',function(){
+ var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ var n=cur==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}
+});
+var c=document.getElementById('copy'),m=document.getElementById('mail');
+c.addEventListener('click',function(){
+ function sel(){var g=getSelection(),x=document.createRange();x.selectNodeContents(m);g.removeAllRanges();g.addRange(x);c.textContent='Selected, press copy'}
+ try{navigator.clipboard.writeText(m.textContent).then(function(){c.textContent='Copied'},sel)}catch(e){sel()}
+});
+})();
+</script>
+
+</body></html>
